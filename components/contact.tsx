@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Mail, Phone } from 'lucide-react'
 import { sections, site } from '@/lib/content'
@@ -15,7 +17,11 @@ const profiles = [
   { label: 'GitHub', href: site.github },
 ]
 
+// Paste your Web3Forms access key between the quotes
+const ACCESS_KEY = 'fae1c3ef-5251-4490-8a58-de35e5a12c68'
+
 export function Contact() {
+  const [status, setStatus] = useState('')
   return (
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 border-t border-border">
       <div className="mx-auto flex max-w-7xl flex-col gap-16 px-6 pb-12 pt-24 md:px-10 md:pt-32">
@@ -39,17 +45,32 @@ export function Contact() {
           </div>
           <form
             className="glass flex flex-col gap-3 rounded-2xl p-6 md:col-span-8"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault()
-              const d = new FormData(e.currentTarget)
-              window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Portfolio message from ${d.get('name')}`)}&body=${encodeURIComponent(`${d.get('message')}`)}`
+              const form = e.currentTarget
+              const data = new FormData(form)
+              data.append('access_key', ACCESS_KEY)
+              data.append('subject', 'New message from my portfolio')
+              setStatus('Sending…')
+              try {
+                const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+                const json = await res.json()
+                if (!json.success) throw new Error()
+                form.reset()
+                setStatus('Message sent. Thank you!')
+              } catch {
+                setStatus(`Sending failed. Please email me at ${site.email}`)
+              }
             }}
           >
             <label className="text-sm" htmlFor="c-name">Your name</label>
             <input id="c-name" name="name" required className="rounded-lg border border-input bg-background/60 px-4 py-3" />
+            <label className="text-sm" htmlFor="c-email">Your email</label>
+            <input id="c-email" name="email" type="email" required className="rounded-lg border border-input bg-background/60 px-4 py-3" />
             <label className="text-sm" htmlFor="c-msg">Your message</label>
             <textarea id="c-msg" name="message" required rows={4} className="rounded-lg border border-input bg-background/60 px-4 py-3" />
-            <button type="submit" className="btn-glow w-fit rounded-full px-6 py-3 text-sm font-semibold">Open in my email app</button>
+            <button type="submit" disabled={status === 'Sending…'} className="btn-glow w-fit rounded-full px-6 py-3 text-sm font-semibold disabled:opacity-60">Send message</button>
+            <p role="status" className="text-sm text-muted-foreground">{status}</p>
           </form>
         </div>
 
