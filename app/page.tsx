@@ -4,6 +4,7 @@ import { About } from '@/components/about'
 import { Beyond } from '@/components/beyond'
 import { Contact } from '@/components/contact'
 import { Experience } from '@/components/experience'
+import { Terminal } from '@/components/terminal'
 import { Hero } from '@/components/hero'
 import { ProjectExplorer } from '@/components/project-explorer'
 import { Providers } from '@/components/lightbox'
@@ -25,6 +26,7 @@ export default function Home() {
         <Beyond />
         <Contact />
       </main>
+      <Terminal />
     </Providers>
   )
 }

@@ -1,16 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Instrument_Serif, JetBrains_Mono, Manrope } from 'next/font/google'
+import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 
-const display = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-display' })
-
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains' })
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  variable: '--font-manrope',
-})
+const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display' })
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains' })
+const manrope = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-manrope' })
 
 export const metadata: Metadata = {
   title: 'Maryem Ben Yedem — IT Networks Student',
