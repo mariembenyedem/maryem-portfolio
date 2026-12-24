@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { projects, type Project } from '@/lib/projects'
 import { SectionHeading } from '@/components/section-heading'
 import { ArchDiagram } from '@/components/arch-diagram'
@@ -16,22 +16,25 @@ function List({ items }: { items: string[] }) {
   )
 }
 
-function details(p: Project): [string, React.ReactNode][] {
-  return [
-    ['Problem statement', p.problem],
-    ['Objectives', <List key="o" items={p.objectives} />],
-    ['Technical requirements', <List key="r" items={p.requirements} />],
-    ['Technologies and tools', <List key="t" items={p.tools} />],
-    ['Components and relationships', <List key="c" items={p.links.map(([a, b]) => `${p.nodes.find((n) => n.id === a)?.label} ↔ ${p.nodes.find((n) => n.id === b)?.label}`)} />],
-    ['Implementation approach', p.approach],
-    ['Challenges and technical decisions', p.challenges],
-    ['Screenshots and documentation', `${p.evidence} Folder: public/images/projects/${p.id}/`],
-  ]
+const views = ['Context', 'Architecture', 'Decisions', 'Results'] as const
+
+function panel(view: (typeof views)[number], p: Project) {
+  if (view === 'Context') return <><p>{p.problem}</p><List items={p.objectives} /><List items={p.requirements} /></>
+  if (view === 'Architecture') return <><List items={p.tools} /><List items={p.nodes.map((n) => `${n.label}: ${n.info}`)} /></>
+  if (view === 'Decisions') return <><p>{p.approach}</p><p>{p.challenges}</p></>
+  return <p>{p.evidence}</p>
 }
 
 export function ProjectExplorer() {
   const [id, setId] = useState(projects[0].id)
+  const [view, setView] = useState<(typeof views)[number]>('Context')
   const p = projects.find((x) => x.id === id) ?? projects[0]
+
+  useEffect(() => {
+    const onOpen = (e: Event) => setId((e as CustomEvent<string>).detail)
+    window.addEventListener('open-project', onOpen)
+    return () => window.removeEventListener('open-project', onOpen)
+  }, [])
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="scroll-mt-16 border-t border-border">
@@ -75,14 +78,19 @@ export function ProjectExplorer() {
             <span className="w-fit rounded-full border border-primary/50 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-primary">{p.status}</span>
             <h3 className="font-serif text-3xl md:text-4xl text-balance">{p.title}</h3>
             <p className="leading-relaxed text-muted-foreground text-pretty">{p.overview}</p>
-            <div className="mt-2 flex flex-col">
-              {details(p).map(([title, body]) => (
-                <details key={title} className="group border-t border-border py-3 last:border-b">
-                  <summary className="cursor-pointer text-sm uppercase tracking-[0.15em] text-foreground/80">{title}</summary>
-                  <div className="mt-3 text-sm leading-relaxed text-muted-foreground">{body}</div>
-                </details>
+            {p.apps && (
+              <div className="flex flex-wrap gap-3">
+                {p.apps.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">{l.label}</a>
+                ))}
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2" aria-label="Investigation views">
+              {views.map((v) => (
+                <button key={v} aria-pressed={v === view} onClick={() => setView(v)} className={cn('rounded-full border border-border px-4 py-1.5 text-sm', v === view && 'border-primary text-primary')}>{v}</button>
               ))}
             </div>
+            <div className="flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground">{panel(view, p)}</div>
           </div>
           <div className="md:col-span-7">
             <ArchDiagram key={p.id} project={p} />

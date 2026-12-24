@@ -1,3 +1,4 @@
+import { CommandMenu } from '@/components/command-menu'
 import { Process } from '@/components/process'
 import { StatsStrip } from '@/components/stats-strip'
 import { About } from '@/components/about'
@@ -27,6 +28,7 @@ export default function Home() {
         <Contact />
       </main>
       <Terminal />
+      <CommandMenu />
     </Providers>
   )
 }
