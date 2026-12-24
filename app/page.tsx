@@ -1,4 +1,5 @@
 import { CommandMenu } from '@/components/command-menu'
+import { NetworkBackground } from '@/components/network-background'
 import { Process } from '@/components/process'
 import { StatsStrip } from '@/components/stats-strip'
 import { About } from '@/components/about'
@@ -15,6 +16,7 @@ import { TechnicalFocus } from '@/components/technical-focus'
 export default function Home() {
   return (
     <Providers>
+      <NetworkBackground />
       <SiteNav />
       <main id="main">
         <Hero />
