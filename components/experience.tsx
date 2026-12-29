@@ -68,11 +68,11 @@ function EventRow({ event }: { event: PortfolioEvent }) {
 export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-7xl px-6 py-14 md:px-10">
         <SectionHeading
           id="experience-title"
           eyebrow="Experience & leadership"
-          aside="Student leadership, IEEE events and an internship, shown through the photos I kept."
+          aside="Student leadership and IEEE events, shown through the photos I kept."
         >
           Moments that <em className="italic text-primary">shaped</em> me
         </SectionHeading>
@@ -98,18 +98,10 @@ export function Experience() {
         </motion.article>
 
         <div className="mt-14 flex flex-col gap-6 border-l border-[#a855f7]/40 pl-5 md:pl-8">
-          {events.map((event) => (
+          {events.filter((event) => event.id !== 'steg').map((event) => (
             <EventRow key={event.id} event={event} />
           ))}
         </div>
-
-        <aside aria-labelledby="upcoming-title" className="mt-24 rounded-2xl border border-dashed border-primary/40 p-8 md:p-10">
-          <p className="text-xs uppercase tracking-[0.25em] text-primary">Planned · January 2027</p>
-          <h3 id="upcoming-title" className="mt-3 font-serif text-3xl md:text-4xl">TUNISYS internship</h3>
-          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
-            Planned in the Monétique environment. Final activities are subject to confirmation.
-          </p>
-        </aside>
 
         <Certificates />
       </div>

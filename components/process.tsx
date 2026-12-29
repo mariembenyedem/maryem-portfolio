@@ -15,7 +15,7 @@ const steps = [
 export function Process() {
   return (
     <section id="process" aria-labelledby="process-title" className="scroll-mt-16 border-t border-border bg-card/60">
-      <div className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-7xl px-6 py-14 md:px-10">
         <SectionHeading id="process-title" eyebrow="Engineering method" aside="The way I approach a network project, from requirement to documentation.">
           Analysis before <em className="text-primary">configuration</em>
         </SectionHeading>

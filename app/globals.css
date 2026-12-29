@@ -106,3 +106,14 @@ main > section:not(#home):not([aria-label="Overview"]) { margin: 0.75rem; border
 /* engineering blueprint grid */
 #home { background-image: linear-gradient(rgb(196 163 255 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(196 163 255 / 0.06) 1px, transparent 1px); background-size: 48px 48px; }
 body { overflow-x: clip; }
+
+/* light mode: same violet identity */
+html.light { --background: #f7f3ff; --foreground: #1f1533; --card: #ffffff; --card-foreground: #1f1533; --popover: #ffffff; --popover-foreground: #1f1533; --primary: #7c2fd0; --primary-foreground: #ffffff; --secondary: #ede5fb; --secondary-foreground: #1f1533; --muted: #ede5fb; --muted-foreground: #5d5273; --accent: #ede5fb; --accent-foreground: #1f1533; --border: rgb(124 47 208 / 0.2); --input: rgb(124 47 208 / 0.25); }
+html.light .glass, html.light main > section:not(#home):not([aria-label="Overview"]) { background: rgb(255 255 255 / 0.75); }
+html.light h1 em, html.light h2 em, html.light h3 em { color: #b0267f; }
+
+/* compact scale and one consistent frame */
+html { font-size: 92%; scroll-padding-top: 4.5rem; }
+@media (min-width: 1280px) { main { padding-left: 6.5rem; } main > section#home { min-height: 80svh; } }
+#home h1 { font-size: clamp(2.2rem, 3.8vw, 3.4rem); }
+@media (min-width: 1280px) { header ul { visibility: hidden; } }

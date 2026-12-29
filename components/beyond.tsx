@@ -14,7 +14,7 @@ export function Beyond() {
 
   return (
     <section ref={ref} id="beyond" aria-labelledby="beyond-title" className="scroll-mt-16 border-t border-border bg-card">
-      <div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 md:grid-cols-12 md:gap-10 md:px-10 md:py-28">
+      <div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 md:grid-cols-12 md:gap-10 md:px-10 md:py-14">
         <div className="flex flex-col gap-8 md:col-span-6 md:self-center lg:col-span-5">
           <Eyebrow>Beyond technology</Eyebrow>
           <motion.h2

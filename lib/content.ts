@@ -15,6 +15,7 @@ export const sections = [
   { id: 'about', label: 'About', short: 'About' },
   { id: 'focus', label: 'Engineering Laboratory', short: 'Lab' },
   { id: 'projects', label: 'Project Architecture', short: 'Projects' },
+  { id: 'internships', label: 'Internships', short: 'Internships' },
   { id: 'experience', label: 'Experience & Leadership', short: 'Experience' },
   { id: 'beyond', label: 'Beyond Technology', short: 'Beyond' },
   { id: 'contact', label: 'Contact', short: 'Contact' },

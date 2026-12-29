@@ -35,7 +35,7 @@ export function SectionHeading({
     >
       <div className="flex flex-col gap-5">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 id={id} className="font-serif text-5xl font-medium leading-[1.05] md:text-6xl lg:text-7xl text-balance">
+        <h2 id={id} className="font-serif text-3xl font-medium leading-[1.15] md:text-4xl text-balance">
           {children}
         </h2>
       </div>

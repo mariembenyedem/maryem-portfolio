@@ -95,7 +95,7 @@ export function TechnicalFocus() {
 
   return (
     <section id="focus" aria-labelledby="focus-title" className="scroll-mt-16 border-t border-border bg-card">
-      <div className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-7xl px-6 py-14 md:px-10">
         <SectionHeading
           id="focus-title"
           eyebrow="Engineering laboratory"
@@ -110,7 +110,7 @@ export function TechnicalFocus() {
               key={f.id}
               type="button"
               aria-pressed={filter === f.id}
-              onClick={() => setFilter(f.id)}
+              onClick={() => { setFilter(f.id); const first = domains.find((d) => f.id === 'all' || d.level === f.id); if (first) setActiveId(first.id) }}
               className={cn(
                 'rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] transition-colors',
                 filter === f.id
@@ -143,8 +143,7 @@ export function TechnicalFocus() {
           </div>
 
           <ul className="flex flex-col md:col-span-7">
-            {domains.map((d, i) => {
-              const dimmed = filter !== 'all' && d.level !== filter
+            {domains.filter((d) => filter === 'all' || d.level === filter).map((d, i) => {
               const isActive = d.id === activeId
               return (
                 <motion.li
@@ -153,14 +152,14 @@ export function TechnicalFocus() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-5% 0px' }}
                   transition={{ duration: 0.7, delay: (i % 3) * 0.06, ease }}
-                  className={cn('transition-opacity duration-500', dimmed && 'opacity-30')}
+                  
                 >
                   <button
                     type="button"
                     onMouseEnter={() => setActiveId(d.id)}
                     onFocus={() => setActiveId(d.id)}
                     onClick={() => setActiveId(d.id)}
-                    className="group relative flex w-full flex-col gap-3 border-b border-border py-6 text-left"
+                    className="group relative flex w-full flex-col gap-3 border-b border-border py-4 text-left"
                   >
                     <span
                       aria-hidden="true"
