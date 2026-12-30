@@ -52,7 +52,7 @@ export function Preferences() {
 
   return (
     <>
-      <div aria-hidden="true" className="fixed left-0 top-0 z-[70] h-0.5 bg-gradient-to-r from-[#a855f7] to-[#e879c8]" style={{ width: `${progress * 100}%` }} />
+      <div aria-hidden="true" className="fixed left-0 top-0 z-[70] h-0.5 bg-gradient-to-r from-[#527dad] to-[#527dad]" style={{ width: `${progress * 100}%` }} />
       <div className="glass fixed right-3 top-[4.6rem] z-[45] flex items-center gap-1 rounded-full p-1 text-xs">
         {['fr', 'en'].map((l) => (
           <button key={l} type="button" aria-pressed={l === lang} onClick={() => setLang(l)} className="rounded-full px-3 py-2 font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground">{l === 'fr' ? 'FR' : 'ENG'}</button>

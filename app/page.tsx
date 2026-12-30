@@ -1,3 +1,4 @@
+import { CelestialBackground } from '@/components/celestial-background'
 import { CommandMenu } from '@/components/command-menu'
 import { Process } from '@/components/process'
 import { StatsStrip } from '@/components/stats-strip'
@@ -36,6 +37,7 @@ export default function Home() {
       <Terminal />
       <CommandMenu />
       <Preferences />
+      <CelestialBackground />
     </Providers>
   )
 }

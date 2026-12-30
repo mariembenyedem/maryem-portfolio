@@ -35,7 +35,7 @@ export function Workshops() {
                 <span className="absolute bottom-2 right-2 rounded-full bg-black/70 px-3 py-1 text-xs text-white">{e.photos.length} ▣</span>
               </button>
             ) : (
-              <div aria-hidden="true" className="flex aspect-[16/10] items-center justify-center bg-gradient-to-br from-[#3b1d63] to-[#160f2d] font-mono text-sm text-[#c4a3ff]">&lt; arduino /&gt;</div>
+              <div aria-hidden="true" className="flex aspect-[16/10] items-center justify-center bg-gradient-to-br from-[#22344d] to-[#171d28] font-mono text-sm text-[#8bbbea]">&lt; arduino /&gt;</div>
             )}
             <div className="flex flex-col gap-3 p-5">
               <p className="flex justify-between gap-2 font-mono text-xs text-primary"><span>{e.kind}</span><span>{e.date}</span></p>

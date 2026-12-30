@@ -40,7 +40,7 @@ export function Hero() {
         <motion.aside {...rise(0.5)} aria-label="Identity" className="relative mx-auto flex w-full max-w-xl flex-col gap-4 md:col-span-6">
           <div className="glass rounded-2xl p-5">
             <div className="flex items-center gap-4">
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-full border-2 border-[#e879c8]/70 shadow-[0_0_24px_rgb(168_85_247/0.5)]">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-full border-2 border-[#527dad]/70 shadow-[0_0_24px_rgb(168_85_247/0.5)]">
                 <Image src={photos.profile.src} alt={photos.profile.alt} fill sizes="80px" style={{ objectPosition: photos.profile.position }} className="object-cover" />
               </div>
               <div>

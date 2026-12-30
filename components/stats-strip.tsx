@@ -11,7 +11,7 @@ const awards = events.filter((e) => e.role?.includes('Best Ambassador')).length
 const icons = [Boxes, Layers, Award, Trophy]
 
 const stats = [
-  { value: projects.length, label: 'Projects documented', href: '#projects' },
+  { value: projects.filter((p) => p.status === 'Completed').length, label: 'Completed projects', href: '#projects' },
   { value: domains.length, label: 'Technical domains', href: '#focus' },
   { value: certificates.length, label: 'Certifications', href: '#experience' },
   { value: awards, label: 'Best Ambassador awards', href: '#experience' },
@@ -30,7 +30,7 @@ export function StatsStrip() {
             transition={{ duration: 0.7, delay: i * 0.08, ease }}
           >
             <a href={s.href} className="lift flex h-full items-center gap-4 rounded-xl border border-transparent p-3">
-              {(() => { const Icon = icons[i]; return <Icon className="size-7 shrink-0 text-[#e879c8]" aria-hidden="true" /> })()}
+              {(() => { const Icon = icons[i]; return <Icon className="size-7 shrink-0 text-[#527dad]" aria-hidden="true" /> })()}
               <span><span className="block font-serif text-3xl">{String(s.value).padStart(2, '0')}</span>
               <span className="block text-xs text-muted-foreground">{s.label}</span></span>
             </a>

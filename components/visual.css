@@ -1,0 +1,55 @@
+h1, h2 { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif !important; }
+.fx-network { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -10; pointer-events: none; }
+main > section { position: relative; isolation: isolate; }
+
+/* blueprint lens */
+#home::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: repeating-radial-gradient(circle at 70% 40%, transparent 0 59px, rgb(139 187 234 / .28) 60px, transparent 61px),
+    repeating-linear-gradient(90deg, rgb(139 187 234 / .2) 0 1px, transparent 1px 12px) top / 100% 10px repeat-x,
+    repeating-linear-gradient(45deg, transparent 0 46px, rgb(139 187 234 / .14) 47px, transparent 48px);
+  -webkit-mask-image: radial-gradient(180px at var(--mx, -300px) var(--my, -300px), #000, transparent);
+  mask-image: radial-gradient(180px at var(--mx, -300px) var(--my, -300px), #000, transparent); }
+#home:hover::before { opacity: 1; }
+
+/* traced frames and decorative node labels */
+main { counter-reset: node; }
+section[data-frame] { counter-increment: node; }
+section[data-frame]::before { content: 'NODE 0' counter(node) / ''; position: absolute; top: .6rem; right: 1.2rem; font: 10px var(--font-mono); letter-spacing: .15em; color: var(--muted-foreground); }
+section[data-frame]::after { --l: linear-gradient(var(--primary), var(--primary)); content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .6;
+  background: var(--l) 1.5rem 0, var(--l) 0 1.5rem, var(--l) calc(100% - 1.5rem) 100%, var(--l) 100% calc(100% - 1.5rem);
+  background-repeat: no-repeat; background-size: 0 1px, 1px 0, 0 1px, 1px 0; transition: background-size 1.4s ease; }
+section[data-traced]::after { background-size: 35% 1px, 1px 35%, 35% 1px, 1px 35%; }
+
+/* fibre spine on the existing side rail */
+nav[aria-label='Sections']::before { content: ''; position: absolute; left: 0; top: 1rem; bottom: 1rem; width: 1px; background: linear-gradient(transparent, #8bbbea, transparent) 0 0 / 100% 30% repeat-y, rgb(139 187 234 / .25); animation: fx-flow 6s linear infinite; }
+nav[aria-label='Sections'] a { position: relative; }
+nav[aria-label='Sections'] a::after { content: ''; position: absolute; left: -.65rem; top: 50%; width: 5px; height: 5px; border-radius: 9px; background: #527dad; }
+nav[aria-label='Sections'] a[aria-current]::after { background: #f5f7fa; box-shadow: 0 0 8px 2px #8bbbea; }
+@keyframes fx-flow { to { background-position: 0 300%, 0 0; } }
+
+/* link negotiation on project cards, then the window unfolds */
+#projects button[aria-haspopup='dialog'] { position: relative; }
+#projects button[aria-haspopup='dialog']::after { content: ''; position: absolute; top: .8rem; right: .8rem; width: 7px; height: 7px; border-radius: 9px; background: #8a94a3; }
+#projects button[aria-haspopup='dialog']:is(:hover, :focus-visible)::after { animation: fx-link .9s steps(1) forwards; }
+@keyframes fx-link { 0%, 40% { background: #e0a53a; } 20% { background: #8a94a3; } 60%, 100% { background: #4fbf85; box-shadow: 0 0 8px #4fbf85; } }
+dialog[open] { transform-origin: var(--ox, 50%) var(--oy, 50%); animation: fx-unfold .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes fx-unfold { from { opacity: 0; transform: scale(.85); } }
+
+/* score and transmission */
+.fx-score { position: absolute; inset: 0 0 auto; width: 100%; height: 4rem; z-index: -1; pointer-events: none; }
+.fx-fibres { position: absolute; inset: auto 0 0; width: 100%; height: 75%; z-index: -1; pointer-events: none; fill: none; stroke: rgb(139 187 234 / .2); }
+.fx-pulse { stroke: #f5f7fa; stroke-width: 3; stroke-dasharray: .08 2; stroke-dashoffset: .08; animation: fx-send 1.6s ease-in forwards; }
+@keyframes fx-send { to { stroke-dashoffset: -1.05; } }
+
+/* cursor ring (the normal cursor stays) */
+.fx-ring { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .fx-ring { display: block; position: fixed; left: -12px; top: -12px; width: 24px; height: 24px; border: 1px solid rgb(139 187 234 / .6); border-radius: 50%; pointer-events: none; z-index: 80; translate: 0; transition: scale .2s, transform .08s linear; }
+  .fx-ring[data-on='link'] { scale: 1.6; background: rgb(139 187 234 / .12); }
+}
+.fx-top { position: fixed; right: 1rem; bottom: 5rem; z-index: 40; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: var(--card); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .fx-ring, .fx-pulse { display: none; }
+}

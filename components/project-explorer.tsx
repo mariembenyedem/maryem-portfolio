@@ -6,11 +6,11 @@ import { SectionHeading } from '@/components/section-heading'
 import { ArchDiagram } from '@/components/arch-diagram'
 import { cn } from '@/lib/utils'
 
-function List({ items }: { items: string[] }) {
+function List({ items }: { items: React.ReactNode[] }) {
   return (
     <ul className="list-disc pl-5">
-      {items.map((i) => (
-        <li key={i}>{i}</li>
+      {items.map((item, i) => (
+        <li key={i}>{item}</li>
       ))}
     </ul>
   )
@@ -20,7 +20,7 @@ const views = ['Context', 'Architecture', 'Decisions', 'Results'] as const
 
 function panel(view: (typeof views)[number], p: Project) {
   if (view === 'Context') return <><p>{p.problem}</p><List items={p.objectives} /><List items={p.requirements} /></>
-  if (view === 'Architecture') return <><List items={p.tools} /><List items={p.nodes.map((n) => `${n.label}: ${n.info}`)} /></>
+  if (view === 'Architecture') return <><List items={p.tools} /><List items={p.nodes.map((n) => <><span>{n.label}</span>: <span>{n.info}</span></>)} /></>
   if (view === 'Decisions') return <><p>{p.approach}</p><p>{p.challenges}</p></>
   return <p>{p.evidence}</p>
 }
@@ -52,13 +52,13 @@ export function ProjectExplorer() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((x) => (
             <button key={x.id} type="button" aria-haspopup="dialog" onClick={() => show(x.id)} className="glass lift flex flex-col overflow-hidden rounded-2xl text-left">
-              <svg aria-hidden="true" viewBox="0 0 600 300" className="h-32 w-full bg-gradient-to-br from-[#3b1d63] to-[#160F2D]">
+              <svg aria-hidden="true" viewBox="0 0 600 300" className="h-32 w-full bg-gradient-to-br from-[#22344d] to-[#171d28]">
                 {x.links.map(([a, b]) => {
                   const m = x.nodes.find((n) => n.id === a)!
                   const n = x.nodes.find((n) => n.id === b)!
-                  return <line key={a + b} x1={m.x} y1={m.y} x2={n.x} y2={n.y} stroke="#c4a3ff" strokeOpacity=".5" strokeWidth="3" />
+                  return <line key={a + b} x1={m.x} y1={m.y} x2={n.x} y2={n.y} stroke="#8bbbea" strokeOpacity=".5" strokeWidth="3" />
                 })}
-                {x.nodes.map((n) => <circle key={n.id} cx={n.x} cy={n.y} r="14" fill="#160F2D" stroke="#e879c8" strokeWidth="4" />)}
+                {x.nodes.map((n) => <circle key={n.id} cx={n.x} cy={n.y} r="14" fill="#171d28" stroke="#527dad" strokeWidth="4" />)}
               </svg>
               <span className="flex flex-1 flex-col gap-2 p-5">
                 <span className="text-xs text-primary">{x.status}</span>

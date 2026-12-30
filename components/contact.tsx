@@ -39,9 +39,9 @@ export function Contact() {
         </motion.div>
 
         <div className="grid gap-6 md:grid-cols-12">
-          <div aria-hidden="true" className="relative hidden min-h-72 overflow-hidden rounded-t-full border border-[#e879c8]/40 bg-gradient-to-b from-[#211536] via-[#5b2a86] to-[#160F2D] md:col-span-4 md:block">
-            <span className="orbit absolute left-1/2 top-1/3 size-20 -translate-x-1/2 rounded-full bg-gradient-to-br from-[#F5F1FA] to-[#e879c8] shadow-[0_0_60px_#e879c8]" />
-            <span className="absolute inset-x-0 bottom-0 h-1/3 rounded-t-[100%] bg-[#080817]/80" />
+          <div aria-hidden="true" className="relative hidden min-h-72 overflow-hidden rounded-t-full border border-[#527dad]/40 bg-gradient-to-b from-[#1d2634] via-[#2b4564] to-[#171d28] md:col-span-4 md:block">
+            <span className="orbit absolute left-1/2 top-1/3 size-20 -translate-x-1/2 rounded-full bg-gradient-to-br from-[#f5f7fa] to-[#527dad] shadow-[0_0_60px_#527dad]" />
+            <span className="absolute inset-x-0 bottom-0 h-1/3 rounded-t-[100%] bg-[#090b10]/80" />
           </div>
           <form
             className="glass flex flex-col gap-3 rounded-2xl p-6 md:col-span-8"
@@ -57,6 +57,7 @@ export function Contact() {
                 const json = await res.json()
                 if (!json.success) throw new Error()
                 form.reset()
+                window.dispatchEvent(new Event('transmission'))
                 setStatus('Message sent. Thank you!')
               } catch {
                 setStatus(`Sending failed. Please email me at ${site.email}`)

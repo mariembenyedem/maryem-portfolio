@@ -1,5 +1,3 @@
-import type { Photo } from '@/lib/content'
-
 export type ProjectStatus = 'Completed' | 'In development' | 'Concept' | 'Practical work'
 export type ArchNode = { id: string; label: string; x: number; y: number; info: string }
 export type Project = {
@@ -20,12 +18,8 @@ export type Project = {
   approach: string
   challenges: string
   evidence: string
-  photos?: Photo[]
   apps?: { label: string; href: string }[]
 }
-
-const shots = (from: number, captions: string[]): Photo[] =>
-  captions.map((alt, i) => ({ src: `/images/tunisair/t${from + i}.jpg`, alt, format: 'A' }))
 
 const TBD = 'To be documented.'
 
@@ -88,15 +82,14 @@ export const projects: Project[] = [
     flowNote: 'Path: a Sfax PC reaches the Tunis servers across the WAN link.',
     approach: 'Subnets were allocated from the largest need to the smallest.',
     challenges: '1022 usable addresses cover the 600 management hosts, while /23 would give only 510.',
-    evidence: 'Handwritten topology and VLSM calculations.',
-    photos: shots(1, ['CCNA topology', 'VLSM calculations for the agency, technical and management LANs', 'Server and WAN calculations, project description', 'Addressing table and router interfaces']),
+    evidence: 'Addressing plan and VLSM sizes worked out by hand.',
   },
   {
     id: 'tunisair-tcpip',
     title: 'Tunisair: hierarchical campus (TCP/IP)',
     status: 'Completed',
     verified: true,
-    overview: 'A hierarchical architecture with one router, 2 core, 2 distribution, 3 department and 6 access switches, plus a server switch. Team project with Eya Trabelsi.',
+    overview: 'A hierarchical architecture with one router, 2 core, 2 distribution, 3 department and 6 access switches, plus a server switch. Team project.',
     problem: 'Separate the services while keeping the network available if a cable fails.',
     objectives: ['Segment services with VLANs', 'Add redundancy between layers', 'Aggregate busy links', 'Isolate switch management'],
     requirements: ['VLAN 10 to 60: departments', 'VLAN 70: servers', 'VLAN 99: management', 'VLAN 999: unused ports'],
@@ -115,8 +108,7 @@ export const projects: Project[] = [
     flowNote: 'Path: a user VLAN reaches a server through routing on R1.',
     approach: 'Three layers, one VLAN per service, trunks and EtherChannel between switches.',
     challenges: 'Redundant links create loops, handled by Rapid PVST+.',
-    evidence: 'Verified with show vlan brief, show interfaces trunk, show etherchannel summary and show ip route.',
-    photos: shots(5, ['Hierarchical topology', 'Device roles and port-to-port links', 'End-device ports, VLANs and addressing', 'Project presentation and IP list', 'Topology characteristics and check commands']),
+    evidence: 'Check commands for this design: show vlan brief, show interfaces trunk, show etherchannel summary and show ip route.',
   },
   {
     id: 'netops-testlab',

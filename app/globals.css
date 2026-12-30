@@ -39,24 +39,24 @@
 /* Palette — engineering night: #070B14 base · #0D1424 panels · #22D3EE cyan · #E6EDF7 text */
 :root {
   color-scheme: dark;
-  --background: #080817;
-  --foreground: #f5f1fa;
-  --card: #160f2d;
-  --card-foreground: #f5f1fa;
-  --popover: #160f2d;
-  --popover-foreground: #f5f1fa;
-  --primary: #c4a3ff;
-  --primary-foreground: #080817;
-  --secondary: #160f2d;
-  --secondary-foreground: #f5f1fa;
-  --muted: #160f2d;
-  --muted-foreground: #a9a0b9;
-  --accent: #c4a3ff;
-  --accent-foreground: #080817;
+  --background: #090b10;
+  --foreground: #f5f7fa;
+  --card: #171d28;
+  --card-foreground: #f5f7fa;
+  --popover: #171d28;
+  --popover-foreground: #f5f7fa;
+  --primary: #8bbbea;
+  --primary-foreground: #090b10;
+  --secondary: #171d28;
+  --secondary-foreground: #f5f7fa;
+  --muted: #171d28;
+  --muted-foreground: #a3adbb;
+  --accent: #8bbbea;
+  --accent-foreground: #090b10;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(196 163 255 / 0.16);
-  --input: rgb(196 163 255 / 0.2);
-  --ring: #c4a3ff;
+  --border: rgb(139 187 234 / 0.16);
+  --input: rgb(139 187 234 / 0.2);
+  --ring: #8bbbea;
   --radius: 0.875rem;
 }
 
@@ -70,9 +70,9 @@
   body {
     @apply bg-background text-foreground;
     background-image:
-      radial-gradient(60rem 40rem at 90% 8%, rgb(168 85 247 / 0.14), transparent 70%),
-      radial-gradient(50rem 40rem at 0% 45%, rgb(232 121 200 / 0.07), transparent 70%),
-      radial-gradient(60rem 45rem at 100% 75%, rgb(168 85 247 / 0.1), transparent 70%);
+      radial-gradient(60rem 40rem at 90% 8%, rgb(82 125 173 / 0.14), transparent 70%),
+      radial-gradient(50rem 40rem at 0% 45%, rgb(139 187 234 / 0.07), transparent 70%),
+      radial-gradient(60rem 45rem at 100% 75%, rgb(82 125 173 / 0.1), transparent 70%);
   }
   ::selection {
     background: var(--primary);
@@ -92,25 +92,25 @@
 }
 
 .font-serif { font-weight: 500 !important; letter-spacing: -0.02em; }
-h1 em, h2 em, h3 em { font-style: normal; color: #c4a3ff; }
-.glass { background: linear-gradient(150deg, rgb(33 21 54 / 0.85), rgb(22 15 45 / 0.6)); backdrop-filter: blur(14px); border: 1px solid rgb(196 163 255 / 0.18); box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.8); }
+h1 em, h2 em, h3 em { font-style: normal; color: #8bbbea; }
+.glass { background: linear-gradient(150deg, rgb(29 38 52 / 0.85), rgb(23 29 40 / 0.6)); backdrop-filter: blur(14px); border: 1px solid rgb(139 187 234 / 0.18); box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.8); }
 .lift { transition: transform .35s, border-color .35s; }
-.lift:hover { transform: translateY(-4px); border-color: rgb(232 121 200 / 0.55); }
-.btn-glow { background: linear-gradient(100deg, #c4a3ff, #e879c8); color: #080817; box-shadow: 0 10px 30px -12px #a855f7; }
+.lift:hover { transform: translateY(-4px); border-color: rgb(139 187 234 / 0.55); }
+.btn-glow { background: linear-gradient(100deg, #8bbbea, #527dad); color: #090b10; box-shadow: 0 10px 30px -12px #527dad; }
 /* sections presented as framed panels */
-main > section:not(#home):not([aria-label="Overview"]) { margin: 0.75rem; border: 1px solid rgb(196 163 255 / 0.13); border-radius: 1.5rem; background: linear-gradient(160deg, rgb(33 21 54 / 0.55), rgb(8 8 23 / 0.6) 55%); }
+main > section:not(#home):not([aria-label="Overview"]) { margin: 0.75rem; border: 1px solid rgb(139 187 234 / 0.13); border-radius: 1.5rem; background: linear-gradient(160deg, rgb(29 38 52 / 0.55), rgb(9 11 16 / 0.6) 55%); }
 .orbit { animation: drift 9s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translateY(-10px); } }
 @media (prefers-reduced-motion: reduce) { .orbit { animation: none; } .lift:hover { transform: none; } }
 
 /* engineering blueprint grid */
-#home { background-image: linear-gradient(rgb(196 163 255 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(196 163 255 / 0.06) 1px, transparent 1px); background-size: 48px 48px; }
+#home { background-image: linear-gradient(rgb(139 187 234 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(139 187 234 / 0.06) 1px, transparent 1px); background-size: 48px 48px; }
 body { overflow-x: clip; }
 
 /* light mode: same violet identity */
-html.light { --background: #f7f3ff; --foreground: #1f1533; --card: #ffffff; --card-foreground: #1f1533; --popover: #ffffff; --popover-foreground: #1f1533; --primary: #7c2fd0; --primary-foreground: #ffffff; --secondary: #ede5fb; --secondary-foreground: #1f1533; --muted: #ede5fb; --muted-foreground: #5d5273; --accent: #ede5fb; --accent-foreground: #1f1533; --border: rgb(124 47 208 / 0.2); --input: rgb(124 47 208 / 0.25); }
+html.light { --background: #f5f7fa; --foreground: #131a24; --card: #ffffff; --card-foreground: #131a24; --popover: #ffffff; --popover-foreground: #131a24; --primary: #2f5d8c; --primary-foreground: #ffffff; --secondary: #e6edf5; --secondary-foreground: #131a24; --muted: #e6edf5; --muted-foreground: #4d5a6b; --accent: #e6edf5; --accent-foreground: #131a24; --border: rgb(47 93 140 / 0.2); --input: rgb(47 93 140 / 0.25); }
 html.light .glass, html.light main > section:not(#home):not([aria-label="Overview"]) { background: rgb(255 255 255 / 0.75); }
-html.light h1 em, html.light h2 em, html.light h3 em { color: #b0267f; }
+html.light h1 em, html.light h2 em, html.light h3 em { color: #2f5d8c; }
 
 /* compact scale and one consistent frame */
 html { font-size: 92%; scroll-padding-top: 4.5rem; }

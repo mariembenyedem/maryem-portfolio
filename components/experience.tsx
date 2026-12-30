@@ -29,7 +29,7 @@ function EventRow({ event }: { event: PortfolioEvent }) {
       viewport={{ once: true, margin: '-10% 0px' }}
       transition={{ duration: 1, ease }}
       aria-labelledby={`${event.id}-title`}
-      className="glass lift relative grid gap-6 rounded-2xl p-5 before:absolute before:-left-[1.6rem] before:top-8 before:size-3 before:rounded-full before:bg-[#e879c8] before:shadow-[0_0_14px_#e879c8] md:grid-cols-12 md:p-7 md:before:-left-[2.4rem]"
+      className="glass lift relative grid gap-6 rounded-2xl p-5 before:absolute before:-left-[1.6rem] before:top-8 before:size-3 before:rounded-full before:bg-[#527dad] before:shadow-[0_0_14px_#527dad] md:grid-cols-12 md:p-7 md:before:-left-[2.4rem]"
     >
       <div className="flex flex-col gap-3 md:col-span-7">
         <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">{event.kicker}</p>
@@ -87,7 +87,7 @@ export function Experience() {
         >
           <div className="flex flex-col gap-3 md:col-span-5">
             <p className="text-xs uppercase tracking-[0.25em] text-primary">{leadership.since}</p>
-            <h3 id="leadership-title" className="font-serif text-6xl italic text-[#e879c8] leading-none md:text-7xl">
+            <h3 id="leadership-title" className="font-serif text-6xl italic text-[#527dad] leading-none md:text-7xl">
               {leadership.role}
             </h3>
             <p className="font-serif text-2xl text-foreground/85">{leadership.organisation}</p>
@@ -97,7 +97,7 @@ export function Experience() {
           </p>
         </motion.article>
 
-        <div className="mt-14 flex flex-col gap-6 border-l border-[#a855f7]/40 pl-5 md:pl-8">
+        <div className="mt-14 flex flex-col gap-6 border-l border-[#527dad]/40 pl-5 md:pl-8">
           {events.filter((event) => event.id !== 'steg').map((event) => (
             <EventRow key={event.id} event={event} />
           ))}
